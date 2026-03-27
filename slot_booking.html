@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Slot Booking</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .slot-btn {
+      padding: 10px 20px;
+      border: none;
+      background: #eee;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .slot-btn:hover {
+      background: #c89b3c;
+    }
+
+    .slot-btn.active {
+      background: #c89b3c;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h1>House of Barber</h1>
+</nav>
+
+<section class="section">
+  <h2>Select Your Slot</h2>
+
+  <form action="book.php" method="post">
+    <label>Enter Name:</label>
+    <input type="text" name="name" placeholder="Enter Name" required>
+    
+    <label>Enter Phone Number:</label>
+    <input type="tel" name="phone" placeholder="Enter Phone" required>
+
+    <label>Select Service:</label>
+    <select name="service" required>
+      <option value="">Select Service</option>
+      <option>Haircut</option>
+      <option>Beard</option>
+      <option>Facial</option>
+    </select>
+
+    <label>Select Date:</label>
+    <input type="date" name="date" required id="date">
+
+    <label>Select Time Slot:</label>
+    <div class="slots" id="slots">
+      <!-- Slots will be generated -->
+    </div>
+
+    <!-- Hidden input to send selected time -->
+    <input type="hidden" name="time" id="selectedTime">
+
+    <button type="submit" class="btn">Confirm Booking</button>
+
+  </form>
+</section>
+
+<footer>© 2026 House of Barber</footer>
+
+<script>
+  const slotsContainer = document.getElementById("slots");
+  const selectedTimeInput = document.getElementById("selectedTime");
+
+  const times = [
+    "09:00 AM","10:00 AM","11:00 AM",
+    "12:00 PM","01:00 PM","02:00 PM",
+    "03:00 PM","04:00 PM","05:00 PM",
+    "06:00 PM","07:00 PM"
+  ];
+
+  times.forEach(time => {
+    let btn = document.createElement("button");
+    btn.type = "button";
+    btn.innerText = time;
+    btn.classList.add("slot-btn");
+
+    btn.onclick = () => {
+      document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedTimeInput.value = time;
+    };
+
+    slotsContainer.appendChild(btn);
+  });
+</script>
+
+</body>
+</html>
